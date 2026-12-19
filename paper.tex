@@ -1,0 +1,878 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[left=30mm,right=30mm,top=24mm,bottom=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage{fontspec}
+\setmainfont{texgyrepagella-regular.otf}[BoldFont=texgyrepagella-bold.otf,ItalicFont=texgyrepagella-italic.otf,BoldItalicFont=texgyrepagella-bolditalic.otf]
+\usepackage{unicode-math}
+\setmathfont{texgyrepagella-math.otf}
+\definecolor{ink}{HTML}{182E42}
+\definecolor{sea}{HTML}{006355}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Persistence of active points in tetrahedron packings},pdfauthor={Javi Lopez}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\linespread{1.20}
+\setlength{\emergencystretch}{2em}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-719-active-points}{\texttt{github.com/Javilop/erdos-719-active-points}}}
+\newcommand{\heading}[1]{\par\noindent{\color{sea}\bfseries #1}\enspace}
+\newcommand{\sect}[2]{\par\medskip{\color{sea}\large\bfseries #1\quad #2}\par\nopagebreak\smallskip}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{sea}\textsc{Erdős Problem 719}}
+\fancyhead[R]{\small\color{ink}Persistence of active points}
+\fancyfoot[L]{\small\color{ink}Javi Lopez\quad /\quad 19 December 2026}
+\fancyfoot[R]{\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\clubpenalty=10000\widowpenalty=10000\raggedbottom
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\hole}{\mathcal D}
+\newcommand{\db}[2]{\binom{#1}{#2}}
+\newcommand{\ol}{\mathbin{\backslash}}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\proofend}{\hfill$\square$}
+\begin{document}
+\setlength{\abovedisplayskip}{9pt}
+\setlength{\belowdisplayskip}{6pt}
+
+{\fontsize{21}{26}\selectfont\bfseries\color{ink}
+Persistence of active points\\in tetrahedron packings\par}
+\vspace{2mm}
+{\large Javi Lopez}\hfill 19 December 2026\par
+\medskip
+
+\heading{Abstract}
+For a packing in the triple link of one point, we give a
+condition ensuring that deleting the point and the rows
+containing the packed triples leaves every other active point
+active. This applies to any packing at a point of minimum
+link packing number in a minimal covering obstruction.
+Using persistence, simultaneous exposures in small links
+and a list colouring argument, we prove the rank-three
+Erdős–Sauer decomposition bound on twenty-seven points.
+All numerical certificates use integer comparisons.
+
+\sect{1}{The result}
+
+A tetrahedron is the family of four triples on a four-set.
+Let $T_n$ be the greatest size of a family of triples on $n$
+points containing no tetrahedron. A packing of tetrahedra
+uses each triple at most once.
+
+\heading{Theorem 1}
+\emph{If $\HH$ is a family of $h$ triples on $27$ points and
+its largest packing of tetrahedra has size $m$, then}
+\[
+                         h-3m\le T_{27}.
+\]
+Taking $m$ tetrahedra and $h-4m$ single triples thus gives
+a decomposition with at most $T_{27}$ parts. Together
+with~\cite[Section 1]{pot}, this proves the rank-three case
+of Erdős Problem~719~\cite{er} through order twenty-seven.
+The persistence theorem in Section~3 has no order bound.
+
+\heading{Materials}
+The article, exact certificates and code are at
+\begin{center}\repo.\end{center}
+
+\newpage
+\sect{2}{Packing in a link}
+
+In a uniform family $\FF$ call a member a row and a subset
+of a row of size one less a label. A packing is a set of rows
+with no common label between two rows. A cover is a set of
+labels meeting every row by inclusion. Write $\nu,\tau$ for
+maximum packing size and minimum cover size. Distinct rows
+sharing a label are neighbours. Points and sets are active
+if they occur in a row.
+
+For a family of four-sets, write $L_v$ for the triple link of
+$v$, consisting of the triples opposite $v$ in its rows.
+The labels of $L_v$ are pairs. Write $p_v=\nu(L_v)$.
+For an active pair $vw$ the graph $\Gamma_{vw}$ has edges
+$xy$ whenever $vwxy$ is a row. Its vertex set consists only of
+the endpoints of these edges.
+
+\heading{Hypotheses}
+We use two conditions on $\FF$.
+\begin{itemize}
+\item Every maximum packing $P$ of each active link $L_v$
+      satisfies $\tau(L_v\ol P)\ge2p_v+1$.
+\item Every active pair graph is irreducible. This means
+      there is no nonempty matching $J$ and set of at most
+      $|J|$ vertices meeting all edges outside $J$ incident
+      to its ends.
+\end{itemize}
+These conditions hold in any inclusion-minimal violation
+of $\tau\le3\nu$. Indeed for a packing $Q$ in $L_v$,
+suppose at most $2|Q|$ pairs cover all neighbours of its
+members outside $Q$. Buy these pairs lifted through $v$ and
+the triples in $Q$ themselves. This covers the lifted rows
+and all their neighbours. A packing of the remaining rows can
+adjoin the lifts of $Q$, contradicting minimality when
+$Q\ne\varnothing$. This proves the first assertion. For
+the second take $Q=\{wxy:xy\in J\}$. The edges $xy$ of $J$
+and the pairs $wu$ from the proposed vertex set suffice
+for the neighbours.
+
+By~\cite[Section 2]{nine} every active pair graph has at
+least five vertices and minimum degree at least two. By
+\cite[Section 28]{tight}, deleting any nonempty set $Z$ of
+its vertices leaves fewer than $|Z|$ tree components, counting
+isolated vertices.
+\newpage
+\sect{3}{Persistence}
+
+\heading{Theorem 2}
+\emph{Assume the two conditions of Section~2. Let $v$ be
+active and $P$ any packing of $p$ triples in $L_v$.
+Delete the rows through $v$ and all rows containing a member
+of $P$. If another active point $x$ ceases to be active, then}
+\[
+                       58p_x+29\le57p .
+\]
+\emph{In particular no such $x$ exists when $p_v$ is minimum
+among active points.}
+
+\heading{Proof}
+Write $t_y$ for the number of triples of $P$ containing $y$,
+so $\sum_y t_y=3p$. Suppose $x$ disappears. Let $U$ be the
+set of $w\ne v,x$ forming an active pair with $x$, and put
+$u=|U|$. Consider the graph of $xw$ for $w\in U$, of order
+$q_{xw}$. If $xwz\in P$, both $v,z$ are in the graph by
+the row $vxwz$. Remove $v$ if present and also $z$ if there
+is such a triple.
+
+Every remaining edge $ij$ must have $xij$ or $wij$ in $P$,
+since the row $xwij$ is deleted. This gives the union of two
+matchings, as triples of $P$ cannot share a pair.
+In particular $v$ was present even when there was no $z$.
+Otherwise the whole graph would be a union of paths and even
+cycles, contrary to irreducibility. A path has an endpoint of
+degree at most one, and on an even cycle one may take alternate
+edges and cover the others by one endpoint each.
+
+If only $v$ was removed, there are no tree components, so
+only alternating even cycles remain. Hence
+$q_{xw}\le2\min(t_x,t_w)+1$. If $v,z$ were removed, at most
+one path remains besides the cycles. The matching with the smaller
+budget has size at most $\min(t_x,t_w)-1$ and misses at most
+two vertices, both on the path. Thus $q_{xw}\le2\min(t_x,t_w)+2$.
+In either case $t_x,t_w\ge2$.
+\newpage
+\heading{Two covers at $x$}
+We have shown that $v$ occurs in every graph of $xw$ above.
+Thus $U$ is exactly the vertex set of $\Gamma=\Gamma_{xv}$.
+Write $e_x$ for the number of active pairs of $L_x$.
+There are exactly $2t_x$ points $w$ in a triple of $P$ with
+$x$, forming a set $Y\subseteq U$. Consequently
+\begin{align}
+ 2u+t_x&\le3p,\\
+ 2e_x=u+\sum_{w\in U}q_{xw}
+ &\le u+2(3p-t_x)+u+2t_x=6p+2u .
+\end{align}
+
+The set $Y$ covers $\Gamma$. Indeed if $w\notin Y$, removing
+$v$ from the graph of $xw$ leaves only alternating cycles.
+Every former neighbour $i$ of $v$ lies on one of them
+and hence on an edge $ij$ with $xij\in P$. Thus $i\in Y$.
+
+Buy a pair for each triple $A\in P$ containing $x$, namely
+$A\ol\{x\}$. Also buy a pair in $A$ for each other $A\in P$
+with $A+x\in\FF$. All $b\le p$ purchased pairs are distinct,
+avoid $v$ and belong to the pair shadow of $L_x$. For the
+first kind use the row $A+v$. They cover every triple of
+$L_x$ avoiding $v$, by the disappearance of $x$. Therefore
+\[
+ 2p_x+1\le\tau(L_x)\le b+2t_x\le p+2t_x,
+ \qquad 4u\le7p-2p_x-1 .
+\]
+Now delete the purchased edges from $\Gamma$, keeping all
+$u$ vertices. At most $e_x-u-b$ edges remain, since all are
+unbought pairs in the shadow avoiding $v$. Its independence
+number $\alpha$ satisfies $2p_x+1\le b+u-\alpha$.
+The random ordering bound on an independent set (take each
+vertex preceding all its neighbours), followed by
+Cauchy--Schwarz, gives
+\[
+ 2e_x\ge u+2b+u^2/\alpha
+ \ge 11u+2b-25\alpha\ge50p_x+25-14u-23b .
+\]
+Thus $50p_x+25\le29p+16u$, proving the result.\proofend
+\newpage
+\sect{4}{Small tight remainders}
+
+A block is the complete family of four-sets on five points.
+A block system is a union of blocks with no common label
+between blocks. Call a family tight here if $\tau=3\nu$ and
+all subfamilies satisfy $\tau\le3\nu$.
+
+\heading{Lemma}
+\emph{If $R$ is tight and is not a block system, then it has
+at most $16$ active points when $\nu(R)\le24$, and at most
+$21$ when $\nu(R)\le25$.}
+
+\heading{Proof}
+Take an inclusion-minimal tight subfamily $K$ of $R$ that is
+not a block system, and set $c=\nu(K)$. By~\cite[Section 1]{tight},
+$c\ge24$. Write $s$ for its number of active points.
+The estimates in Sections 21--24 of that paper up to and
+including the display bounding $\sum B_v$ apply to $K$.
+Their minimality assumption is used only for proper
+subfamilies of $K$. To spell out the numerical step, use
+$b,\ell,s',a',z,k$ in place of that paper's
+$b,\ell,s,a,z,k$. Then
+\begin{align*}
+ c&=b+s'+a'+z,\quad b\ge\ell,\quad 3b+s'\le c,\\
+ 3\ell+j(k)&\le c,\quad
+ 23s\le14c+(s-10)\ell-\mathbf1_{a'>0}-z .
+\end{align*}
+Here $j(k)\ge0$, with $j(k)=0$ only when $k=0$, which
+requires $a'=0$. In particular $s\le18$ for $c=25$.
+For $c=24$ we get $s\le17$, and $s=17$ requires $\ell=8$.
+This forces $b=8$, $k=a'=s'=0$ and $z=16$, impossible.
+Thus $s\le16$ in this case.
+
+Call a row of $R$ exterior if it uses any point outside the
+support of $K$. Each exterior row shares at most one label
+with $K$. Any packing of one or two such rows combines with
+$c$ rows of $K$. Indeed, remove the rows of $K$ on the at
+most two shared labels. A cover of the remainder still costs
+at least $3c-2$ labels, so it packs $c$ rows by heredity.
+
+\newpage
+Thus if $c=\nu(R)$, there are no exterior rows. Otherwise
+$c=24$ and $\nu(R)=25$, and all exterior rows touch pairwise.
+They have no common label. If they had one, take any exterior
+row $B$, buy the common label, and buy also its sole possible
+label wholly inside the support of $K$. A packing in the
+remaining family can adjoin $B$, so it has size at most $24$.
+Heredity gives a total cost of at most $2+72<75$.
+By~\cite[Section 21]{tight}, all exterior rows therefore lie
+on five points. Hence the support of $R$ has size at most
+$16+5=21$.\proofend
+
+\sect{5}{The first failing family}
+
+Suppose Theorem~1 fails. Choose a counterexample $\HH$ with
+the fewest triples. Let $\FF$ be its family of tetrahedra,
+viewed as four-sets. Thus $\nu(\FF)=m$ and $\tau(\FF)>3m$,
+since deleting at most $3m$ triples would leave more than
+$T_{27}$ triples. Write $a$ for the number of active points.
+We have
+\[
+             m\ge30,\qquad a\ge14
+\]
+by~\cite[Section 1]{tight} and~\cite[Section 1]{defects},
+respectively. For the latter, any four-set with all four
+labels active is itself a row, so there are no defects in
+the terminology of that result.
+
+The conditions of Section~2 also hold here. Any nonempty
+packing of $j$ rows whose members and neighbours cost at most
+$3j$ labels could be removed by deleting these labels from
+$\HH$. The resulting packing number is at most $m-j$, which
+gives a smaller counterexample. Apply the argument in
+Section~2. In particular every active triple has degree at
+least two, since if only one row used it then the other three
+labels of that row would cover the row and its neighbours.
+For every active point $v$,
+\[
+              \tau(L_v\ol P)\ge2p_v+1,\qquad p_v\ge11
+\]
+for each maximum packing $P$ of $L_v$, by the deletion
+theorem~\cite[Theorem 1]{ten}.
+
+\newpage
+\heading{A strengthened range}
+Put
+\[
+ r(a)=\begin{cases}
+ 34& a\le17,\\
+ 35&18\le a\le22,\\
+ 36&a\ge23.
+ \end{cases}
+\]
+If $m\le r(a)$, then at every active $v$
+\[
+        p_v\ge12,\qquad \tau(L_v\ol P)\ge2p_v+2
+                       \quad(p_v=12)
+\]
+for every maximum packing $P$.
+
+First let $p_v=11$. There must be a maximum $P$ with
+$\tau(L_v\ol P)=23$. Otherwise delete one triple and all
+its neighbours in $L_v$. They cost three pairs, so the
+remainder costs at least $24-3=21$ pairs, and therefore packs
+at least ten triples by~\cite{nine}. It packs at most ten,
+since we can adjoin the deleted triple. By~\cite[Theorem 1]{ten}
+choose ten packed triples with their remainder covered for
+twenty pairs. Adjoin the deleted triple and use its three
+pairs, giving a contradiction.
+
+Lift $P$ through $v$. Delete from $\FF$ these rows and their
+neighbours. By maximality this removes exactly the rows
+through $v$ or containing a triple of $P$. They cost at most
+$3p_v+1$ labels as in Section~2. The remainder $R$ has
+$\nu(R)\le m-p_v\le25$ and $\tau(R)\ge3(m-p_v)$.
+By~\cite[Section 1]{tight}, $R$ is tight with $\nu(R)=m-p_v$.
+A block system is impossible by the point-link lemma
+of~\cite[Section 2]{tight}, since every triple in $P$ has
+another extension. But Theorem~2 gives $a-1$ active points
+in $R$. For $m\le34$ we have $\nu(R)\le23$ and hence a block
+system by~\cite[Section 1]{tight}. For $m=35$ we have
+$a-1\ge17$, and for $m=36$ we have $a-1\ge22$. Both violate
+Section~4.
+
+We now know $p_v\ge12$ at every active point. If $p_v=12$
+and a maximum $P$ leaves cost at most $25$, repeat the
+preceding paragraph. The packing is still at a minimum link,
+and $\nu(R)$ is one smaller for the same $m$. This proves
+the strengthened range.
+\newpage
+\sect{6}{Exposing pairs of degree two}
+
+Fix an active $v$ and write $L=L_v$, $p=p_v$. Let $Q$ be
+the graph of the active pairs of $L$, with $r$ vertices,
+$e$ edges and $\ell$ edges occurring in just two triples of
+$L$. All other edges occur at least three times.
+Every vertex of $Q$ has degree at least five by Section~2.
+Also $r\ge11$, since splitting ten points into two equal
+parts gives a cover by twenty internal pairs.
+
+We use the following bounds.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ & $p=11$ & $p=12$ & $p\ge13$\\
+\midrule
+$e$ at least & 52 &55&52\\
+$e-\ell$ at least & 50 &28&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first line, if $e\le54$ one can properly colour $Q$
+with ten colours. In a minimum colouring every two colour
+classes have an edge between them. Split the ten colours
+uniformly into two groups of five, allowing empty classes.
+On average $4e/9$ edges are internal. These cover the triples,
+so $4e/9\ge2p+1$. We also have $e\ge4p+2$ always by an
+independent random bipartition.
+
+\heading{Simultaneous exposure}
+For $p=11,12$, put $h=p-9$. If a packing $A$ of $h$ triples
+together with all its neighbours can be covered by at most
+$2h+2$ pairs, $A$ extends to a maximum packing $P$. Indeed,
+a failure would leave packing number at most eight in the
+remainder, permitting a cover by sixteen pairs by~\cite{nine},
+and hence by $2p$ in all. For $p=11$ any one triple also
+extends, since otherwise the total cost is at most $3+18$.
+
+In $L\ol P$ there cannot be $h$ packed triples each with a
+pair of degree one there. Two pairs per triple would cover
+them and their neighbours, leaving packing number at most
+nine, at cost at most $18$. This contradicts
+$\tau(L\ol P)\ge2p+1$.
+\newpage
+\heading{Eleven}
+We prove $\ell\le2$. Consider two different edges $e_1,e_2$
+of degree two in $L$. If they share a triple $xyz$, write
+$e_1=xy,e_2=xz$. Their other triples $xyu,xzw$ are compatible.
+Indeed if $u=w$, in $\Gamma_{vx}$ the adjacent vertices
+$y,z$ have degree two with their other neighbour in common.
+Choosing the edge $yz$ and buying $u$ is a reduction. Thus
+packing $xyz$ exposes two compatible triples, impossible.
+
+There are therefore four distinct triples, two on each edge.
+If we could partition them into two compatible pairs, each
+using one triple on each edge, then the first pair would
+extend by the exposure argument at cost six and expose the
+second pair. So one triple on one edge touches both triples
+on the other, since a bipartite graph with two vertices on
+each side and no isolated vertices has a perfect matching.
+
+Write the other edge as $xy$, with triples $xyu,xyw$.
+The touching triple must be $xuw$ or $yuw$, and its edge
+must be $uw$, for otherwise that edge shares a triple with
+$xy$. Thus $e_1,e_2$ are disjoint, and the two tips of
+one of them form the other. Also one tip of the latter lies
+on the former. A third edge of degree two is impossible.
+It would be disjoint from both, while the first edge, whose
+two tips are used up, must have a tip in that third edge.
+
+\heading{Paths in pair graphs}
+For a vertex $w$ of $Q$, let $G=\Gamma_{vw}$. Vertices of
+degree two in $G$ are low, and the others high. Write $b,k$
+for their respective numbers. No component is a cycle, since
+on a cycle of length $s$ a matching of size $\lfloor s/2\rfloor$
+admits a reduction. On an odd cycle the two remaining edges
+at the uncovered vertex are paid for together.
+
+Thus low vertices occur on paths between high vertices.
+Contract each such path with at least one internal low vertex
+to a single edge, ignoring direct edges between high vertices.
+This gives a forest. Indeed deleting any nonempty set $Z$ of
+high vertices leaves a tree component for each such path
+with both ends in $Z$, so fewer than $|Z|$ paths. This also
+excludes loops and parallel edges.
+\newpage
+\heading{Twelve}
+We prove $b\le k$. Interpret edges of $G$ as triples with $w$.
+We seek two matchings of three edges each, $A$ and $B$, such
+that each edge of $B$ meets an edge of $A$ at a low vertex.
+If we can cover $A$ and its neighbours for eight pairs, the
+exposure argument gives a contradiction. Indeed $A$ extends
+to a maximum packing and the three triples of $B$ are exposed.
+
+A path with at least five low vertices provides six consecutive
+edges. Use the odd edges for $A$, and the even for $B$. To
+cover $A$ and its neighbours, buy its three edges and pair
+$w$ with the vertices in positions $0,2,4,6$ along the
+segment. The odd positions have degree two. Similarly, a
+path with three or four lows and any other path give segments
+of four and two edges respectively. Start the longer segment at a
+high vertex. If it uses a common high vertex in $A$, start
+the short segment from the other end of its path. This puts
+the common vertex in $B$ if used there at all. The cost is
+$3+3+2=8$. With just one path, three or four lows and
+$b>k$, there are at most three high vertices, which cannot
+all have degree at least three. Indeed for three high vertices the one
+off the path has degree at most two.
+
+It remains to consider paths with one or two lows each.
+If $b>k$, at least two paths have two lows and some two
+paths are adjacent, since the paths give a forest. With just
+two paths this forces $k=3,b=4$, at most $3+2+4=9$ edges
+on seven vertices, against the lower bound twelve
+in~\cite[Section 2]{nine}.
+
+Choose three paths with two adjacent, at least one path
+having two lows. For a path with two lows take its middle
+edge in $A$ and an end edge in $B$. For one low put one
+edge in each. Orient a chain consistently and choose the
+edge at the head in $B$. For a three-branch star take a
+two-low branch away from the centre in $B$ and treat the
+other two as a chain. These are matchings. The three
+purchased edges of $A$ and all pairs of $w$ with an end of
+the three paths, at most five more, suffice. Thus $b\le k$.
+Summing gives $\ell\le e/2$, as claimed.
+\newpage
+\heading{Larger packing numbers}
+Each graph $G$ has $k\ge3$, since for $k\le2$ even the direct
+edges and all the paths of the forest cannot supply degree
+three at a high vertex. For $|V(G)|\le11$ we have $k\ge4$.
+Indeed $k=3$ permits at most $b+2+3=|V(G)|+2$ edges, too few
+in every order five through eleven by~\cite[Section 2]{nine}.
+Consequently $2(e-\ell)\ge4r$ when $11\le r\le12$ and
+$2(e-\ell)\ge3r$ when $r\ge13$. This proves the last column.
+
+\heading{In the strengthened range}
+For $m\le r(a)$, the bound $\tau(L)\ge26$ implies $e\ge58$.
+Otherwise eleven colours split into groups of five and six
+give on average at most $57\cdot25/55<26$ internal edges.
+Moreover if $p=12$, then $\ell=0$.
+
+To see the last assertion, suppose $xy$ occurs in just
+$xyz$ and $xyw$. There exists a triple $ywu$ with
+$u\notin\{x,y,z\}$. Otherwise the only triples on $yw$
+are $xyw$ and $zyw$. In $\Gamma_{vy}$ the adjacent vertices
+$x,w$ then have degree two with the same other neighbour $z$,
+impossible. The compatible triples $xyz,ywu$ and their
+neighbours cost only five pairs. Use the three pairs of
+$ywu$ and those of $xyz$ other than $xy$, which is possible
+because $xyw$ is already covered. The remainder costs at least
+$26-5=21$, so packs exactly ten triples by~\cite{nine} and
+extension by the two triples. As in Section~5, apply the
+deletion theorem~\cite{ten} to obtain a maximum packing
+of $L$ whose omission leaves a cover of cost at most
+$5+20=25$, contrary to Section~5.
+\newpage
+\sect{7}{Dense pairs and list colouring}
+
+Continue with one active link $L$, its packing number $p$,
+and its pair shadow $Q$ with $e$ edges. Write $s(t)$ for
+the least integer $q\ge\max(3,t)$ with $q\equiv1,3\bmod6$,
+minus two. A triple family on $t$ points with packing number
+at most $p$ has at most $s(t)p$ triples. Indeed inject its
+points uniformly into a Steiner triple system of order
+$q$, obtained by deriving at a point of a Steiner
+quadruple system on $q+1$ points~\cite{hanani}.
+Each triple is selected with probability $1/(q-2)$.
+In particular $|L|\le s(a-1)p$.
+
+Fix a threshold $k$. Colour a pair red if it is in at least
+$k$ triples of $L$. Let $B$ be the number of red pairs and
+$R_2,R_3$ the numbers of triples in $L$ containing at least
+two and exactly three red pairs respectively.
+
+\heading{Two red pairs}
+Call a vertex of $Q$ high here if its degree in $Q$ is at
+least $k+1$. Every red pair has high endpoints. If $R_2>0$
+and $t$ vertices are high, then $3\le t\le a-1$ and
+$Q$ has at least $r_0=\max(k+2,t)$ vertices. We have
+\begin{align*}
+ R_2&\le\min\{\db t3,s(t)p\},\\
+ e&\ge E(p,t):=\max\bigg\{52,4p+2,(k+1)t-\db t2,\\
+ &\hspace{41mm}
+          \left\lceil\frac{(k+1)t+5(r_0-t)}2\right\rceil\bigg\}.
+\end{align*}
+Indeed all the triples counted by $R_2$ lie on the $t$ high
+vertices. Sum their degrees for the third lower bound on $e$,
+accounting for edges counted twice. For the last bound use
+also the minimum degree five.
+
+For an upper bound $p^*$ on $p$ and a price $\beta\ge0$, let
+$D(k,\beta,p^*)$ be the maximum of $-52\beta$ and
+\[
+ 10\min\{\db t3,s(t)p\}-\beta E(p,t)
+\]
+for integers $11\le p\le p^*$, $3\le t\le a-1$ with
+$r_0\le a-1$ and $E(p,t)\le\binom{a-1}2$.
+Thus $10R_2-\beta e\le D(k,\beta,p^*)$.
+\newpage
+\heading{Three red pairs}
+Suppose $xy$ and $xz_i,yz_i$ for distinct
+$z_1,\ldots,z_t$ are all red, $t\ge2$ and $2t+1\le k$.
+Then $p\ge2t+1$.
+
+Indeed, extend all these pairs to triples using third
+points outside $\{x,y,z_1,\ldots,z_t\}$. Each list has at least
+$k-t\ge t+1$ choices. Choose for $xy$ first, remove its
+choice from the other lists and trim each to size $t$.
+We need a proper edge colouring from these lists on $K_{2,t}$.
+This is a special case of Galvin's theorem~\cite{galvin}.
+Here is a short direct argument.
+
+For the $xz_i$ choose distinct points. For the $yz_i$ we
+then require distinct points avoiding the corresponding
+choice at $xz_i$. Hall's criterion is automatic unless the
+$t$ remaining lists are identical of size $t-1$. In that case
+their common set is the intersection of the original $t$
+lists for $yz_i$, since the removed points are distinct.
+Hence at most one vector of choices for $xz_i$ can fail,
+while greedy selection gives at least $t!\ge2$ vectors.
+The triples obtained form a packing.
+
+Put $s=s(a-1)$ and
+\[
+ h(p)=\begin{cases}
+ \lfloor(p-1)/2\rfloor& p\le2\lfloor(k-1)/2\rfloor,\\
+ a-3&\text{otherwise}.
+ \end{cases}
+\]
+Each red pair occurs in at most $h(p)$ of the triples counted
+by $R_3$. In the first case use $t=\lceil p/2\rceil$ in
+the preceding argument. Thus $3R_3\le h(p)B$ and
+\[
+     3R_3\le3sp,\qquad
+     (k-2)B\le3sp-2e\le (3s-8)p-4 .
+\]
+For $\beta\ge0$, this bounds $3R_3-\beta B$ above by zero if
+$h=h(p)\le\beta$, and otherwise by
+\[
+ \min\left\{(h-\beta)
+       \left\lfloor\frac{(3s-8)p-4}{k-2}\right\rfloor,
+       \left\lfloor\frac{(h-\beta)3sp}{h}\right\rfloor\right\}
+\]
+for integer $\beta$ and $13\le k\le a-3$. This bound is
+nondecreasing in $p$. Evaluate it at
+$\min(p^*,\lfloor(\binom{a-1}2-2)/4\rfloor)$ by Section~6.
+Call this upper bound $J(k,\beta,p^*)$.
+\newpage
+\sect{8}{The numerical range}
+
+For the rest of the proof set $n=27$. Call missing triples of
+$\HH$ holes. Let $d$ count holes, $d_v$ those at $v$ and
+$t_f$ those through a pair $f$. Write $F=|\FF|$,
+$F_v=|L_v|$, and $c_g$ for the number of rows through a
+present triple $g$.
+
+\heading{An increment}
+We use
+\[
+  T_n\ge1701,\qquad T_{26}-T_{25}\ge166,\qquad
+  T_n-T_{26}\ge180 .
+\]
+The first bound uses three classes of size nine in the cyclic
+construction and the second is in~\cite[Section 4]{pot}.
+For the third we give a new integer certificate in
+\texttt{data/increment-27.json} using the three score tables
+of that section. Here are all its parameters. Assume
+$T_{27}-T_{26}\le\delta=179$. The extremal family on $v=26$
+points has at most $z_*=\binom{26}3-1701+179=1078$ holes.
+The complement link of any point has $N=25$ vertices and
+$\binom N2-e$ edges, where $166\le e\le177$ and its clique
+number is at most $\delta-e$, by cloning as in that proof.
+
+Use the same six-set, five-set and ordered pair scores,
+with minima $U,J,P$ and all square terms taken at order $v$.
+The checker \texttt{ci/clone.py} gives
+\[
+\begin{aligned}
+ \db v6(U+6J)+vNP
+    &=191\,008\,614\,219\,705\,666\,639\,710\\
+    &>10^{17}\cdot1\,909\,138=10^{17}\db{v-3}3 z_* ,
+\end{aligned}
+\]
+a contradiction to that section's counting identity.
+
+\heading{Point bounds}
+Write $D=\binom n3-1701-1=1223$. Our counterexample has
+$d+3m\le D$. Put $H=\binom{n-1}2-180-1=144$ and
+$A=H-22=122$. The preceding order is known by~\cite{pot}.
+Deleting $v$ and the $p_v$ triples of a maximum link packing
+leaves packing number at most $m-p_v$. Hence
+\[
+ h-\left(\db{n-1}2-d_v\right)-p_v\le T_{26}+3(m-p_v),
+ \qquad d_v\le H-2p_v .
+\]
+Here and below $p_v=0$ at inactive points, called marked.
+\newpage
+\heading{Removing two points}
+Write $C_v=A$ at active points and $C_v=H$ at marked ones.
+For a pair $f=xy$ with at least one mark, remove both points
+and a maximum link packing from the active one, if present.
+The link packing avoids the marked point. The remaining
+family has packing number at most $m-p_x-p_y$.
+The number of present triples through both points is
+$n-2-t_f$. Thus by the result at order $25$,
+\begin{align*}
+ h-2\db{n-1}2+d_x+d_y+n-2-t_f-p_x-p_y
+     &\le T_{25}+3(m-p_x-p_y),\\
+ d_x+d_y &\le C_x+C_y-\max(0,10-t_f).
+\end{align*}
+For the second inequality use also the individual bounds and
+$n-3+166-180=10$.
+
+\heading{A closed interval}
+Let $c=D-3(r(a)+1)$ and define
+\[
+ u=\min\left(D-90,\left\lfloor\frac{nH-22a}{3}\right\rfloor,
+      \max\left(c,\left\lfloor\frac{nH-24a}{3}\right\rfloor\right)\right).
+\]
+Then $d\le u$, by $m\ge30$ and the point bounds. For the last
+entry use Section~5 if $d>c$.
+
+A uniformly random injection into a Steiner quadruple system
+on $28$ points gives $F\le25m$. For a concrete system,
+\texttt{ci/identities.py} develops thirteen starting blocks on
+two copies of the residues modulo seven into a system of
+order $14$. Double each point. Use all pairs of doubled
+points as four-sets, and take each old block with every
+even parity choice of copies, for $819$ blocks. The checker
+counts each triple once.
+
+A four-set with $i$ holes contributes at least $1-i+\binom i2/2$
+tetrahedra. As $\sum_f t_f=3d$, Cauchy--Schwarz gives
+\[
+ d+3m\ge d+\frac3{25}\left[\db n4-(n-3)d
+                +\frac14\left(\frac{9d^2}{\binom n2}-3d\right)\right].
+\]
+The right hand side is decreasing through $d=579$ and exceeds
+$1223$ there. Thus $l\le d\le u$ with $l=580$.
+\newpage
+\sect{9}{The incidence comparison}
+
+We adapt the certificate of~\cite[Sections 6--8]{pot}, giving all
+changes below. The files \texttt{data/n27-a14.json} through
+\texttt{data/n27-a27.json} use integer scores. Each multiplier
+for an inequality below is nonnegative, with absent entries zero.
+
+\heading{Packing estimates}
+For each row $B$ of $\FF$ use the same two estimates $W_1,W_2$
+based on the sorted list of the four $c_g-1$ on $B$.
+For $W_1$ use~\cite[Sections 2--3]{pot}. For the residual
+estimate $W_2$ use~\cite[Sections 4--7]{rot} with six iterations,
+ambient size $\max(a,q)$ and the following quadruple systems.
+\[
+ q=\begin{cases}
+ 16&14\le a\le17,\\
+ 20&18\le a\le20,\\
+ 22&21\le a\le22,\\
+ 26&23\le a\le25,\\
+ 28&26\le a\le27.
+ \end{cases}
+\]
+The systems are checked by \texttt{ci/identities.py}, with
+the affine one at $16$. Use $K=10^{14}$ and put
+$s_0=\max(a,\min(q,22))-4$. The $W_1$ tables list $KW_1$
+in lexicographic order of sorted quadruples in
+$\{0,\ldots,s_0\}$. For $a\le17$ use \texttt{potential-}$s_0$
+with the default increments and zero crossing prices as in
+\cite[Section 6]{pot}. Otherwise use
+\texttt{potential-27-}$s_0$, with
+\texttt{potential-27-21-18} for $a=21$. The latter tables
+supply the integer increments and specify whether the
+crossing prices of~\cite[Section 3]{pot} apply.
+
+\heading{Starting scores}
+Set $L=10^{15}\binom{n-3}2$. Give each five-set $10^{15}$
+per hole and each tetrahedron the score
+\[
+             \big\lfloor3L[(1-\theta)W_1(B)+\theta W_2(B)]\big\rfloor ,
+\]
+where $10^9\theta$ is the \texttt{hybrid} coefficient and
+$0\le\theta\le1$. These scores sum to at most $L(d+3m)$.
+\newpage
+\heading{Records}
+Retain the records and rules of~\cite[Section 7]{pot},
+including the squares of~\cite[Section 5]{squares}.
+The records $V,P,G,U$ are on points, pairs, five-sets and
+six-sets. The first three keep the number of marks. Records
+$T,Y$ hold the data of a triple and its extensions.
+Records $B,Z$ hold the four face degrees of a tetrahedron
+and the counts of outside points extending $0,1,2,4$ faces.
+Use $A,H,D,l,u$ from Section~8 here. In the conditional
+shadow rule replace the old endpoint $D-105$ by $c$ of that
+section, putting $g=\max(0,u-c)$. This is valid since
+each active link has at least $58$ pairs when $d>c$.
+In the rule \texttt{bound} for $f=xy$ deduct a further
+$2\max(0,10-t_f)$ from the upper bound when at least one of
+$x,y$ is marked. This is Section~8 applied to $2(d_x+d_y)$.
+
+\heading{Point counts}
+Write $s=s(a-1)$ as in Section~7. In \texttt{sts} replace
+$23$ by $s$, since $F_v\le sp_v$. Also $p_v\le m\le(D-d)/3$.
+Thus the new rule \texttt{mc} has nonpositive total
+\[
+           (n-5)\sum_v(C_v-d_v)\{9F_v-3s(D-d)\}.
+\]
+For its first term use $9/2$ times the part involving $F_v$
+in the old \texttt{sts} rule, since $F_v=0$ at marked points.
+The rest is
+\[
+           -3s(n-5)(nH-22a-3d)(D-d).
+\]
+Use $\sum_v d_v=3d$ and
+\[
+       d^2=\sum_v d_v^2-2d-2\sum_f\db{t_f}2+I ,
+\]
+where $I$ counts ordered pairs of disjoint holes in $U$.
+This identity follows by counting hole pairs by intersection.
+The constant contribution is $-3s(n-5)(nH-22a)D$.
+
+\newpage
+\heading{Exposed pairs}
+Let $N$ count triples in at least three rows. For each active
+$v$ write $N_v$ for $e-\ell$ in its link. Thus
+$\sum N_v=3N$. Use the rule \texttt{expose}
+\[
+ \sum_{v\ {\rm active}}
+ \begin{cases}
+ 50&d_v\ge A-1,\\
+ 28&A-3\le d_v<A-1,\\
+ 20&d_v<A-3
+ \end{cases}
+ \quad -3N\le0 .
+\]
+This follows from Section~6 with $p_v\le\lfloor(H-d_v)/2\rfloor$.
+Use $V$ for the sum and $T$ for $N$.
+
+When $g>0$ put $\lambda=\max(57g,38a)$. The rule
+\texttt{raise} is
+\[
+        174ag-3\lambda(u-d)-57g(nH-24a-3u)-9gN\le0 .
+\]
+Indeed $nH-24a-3u\ge0$ by definition of $u$. If $d\le c$,
+use $3N\ge20a$ and $u-d\ge g$.
+Otherwise Section~6 gives
+\[
+ 3N\ge58a-38\sum_{v\ {\rm active}}(p_v-12)
+         \ge58a-19(nH-3d-24a),
+\]
+and $\lambda\ge57g$ suffices. Use $3d=\sum_v d_v$ in $V$,
+$N$ in $T$, and add the constant once.
+
+\heading{Dense pairs}
+For each $k$ call a triple red when $c_g\ge k$. This is
+exactly red pair status in each of its three links. In
+\texttt{densepoint} sum $10R_2-\beta e-D(k,\beta,p^*)$
+from Section~7 over active vertices, using
+$p^*=\lfloor(H-d_v)/2\rfloor$. For a row with $j$ red faces,
+the contribution to $\sum R_2$ is the $j$th entry of
+$(0,0,2,4,4)$, starting at zero. Each active triple
+contributes three to $\sum e$. Thus the three terms use
+$B,T,V$, respectively. Similarly \texttt{book} sums
+$3R_3-\beta B'-J(k,\beta,p^*)$, writing $B'$ for the number
+of red pairs in each link. Here $\sum R_3$ uses
+$(0,0,0,1,4)$ and $\sum B'$ counts each red triple three
+times. Each total is nonpositive.
+
+\newpage
+\sect{10}{Results}
+
+For each record take its minimum independently. Write $V_i$,
+$P_i$ and $G_i$ for the minima with $i$ marks, and $B_*$
+for the minimum on the first tetrahedron record.
+Include the single constant from each rule, with its weight,
+in $M_0$. These are the constants of~\cite[Section 8]{pot}
+with the substitutions above, and the constants from
+\texttt{mc} and \texttt{raise}. Put $b=n-a$.
+Then $L(d+3m)$ is at least
+\begin{align*}
+ M={}&M_0+\sum_i\db a{5-i}\db bi G_i+\sum_i\db a{1-i}\db bi V_i
+            +\sum_i\db a{2-i}\db bi P_i\\
+ &+\db n3(T+Y)+\db n4\min(0,B_*+Z)+\db n6U .
+\end{align*}
+Here we use the letters of the remaining records for their
+minima, and each sum runs over feasible numbers of marks.
+There are at most $\binom n4$ tetrahedra. The minimum over
+six-sets includes all $2\,136$ classes.
+The smallest excess over the target occurs at $a=24$ and is
+\[
+       \min_{14\le a\le27}(M-1223L)=7\,758\,314\,322\,366\,267 .
+\]
+All fourteen integer comparisons are in \texttt{counts.txt}.
+Since $d+3m\le1223$, this proves Theorem~1.\proofend
+
+\heading{Reproduction}
+At the root of the repository run
+\begin{center}
+\begin{tabular}{@{}l@{}}
+\texttt{python3 -B -O ci/check.py}\\
+\texttt{python3 -B -O ci/transfers.py}\\
+\texttt{python3 -B -O ci/identities.py}\\
+\texttt{python3 -B -O ci/negative.py}
+\end{tabular}
+\end{center}
+Linear programming and local moment matrices were used to
+find coefficients. The first command checks the increment,
+packing tables, record minima and final comparisons from
+the integer coefficients. The second audits the residual
+transfers by maximising over all nodes. The third checks
+the designs and tests the incidence and square expansions
+on examples. The fourth tests corrupted inputs.
+\newpage
+\sect{11}{Dependencies and credits}
+We use the link reduction of Davis and contributors~\cite{dav},
+the small packing and equality results~\cite{nine,ten,tight,defects},
+and the earlier packing and incidence certificates~\cite{squares,rot,pot}.
+Sections 3--7 supply the additional link bounds for this paper.
+The numerical checks use the order $27$ increment and fourteen
+new sets of coefficients.
+
+\heading{Acknowledgements}
+Javi Lopez directed the work and used OpenAI Codex extensively
+in research, proof development, coding, testing and writing.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\bibitem{dav} C. Davis and contributors.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/9a18b679ae4035ffba65a6470a998b47b4fe9e46/research/erdos-719-clique-decomposition/LINK-REDUCTION.md}{A link reduction and necessary conditions for Erdős--Sauer}, 12 December 2026.
+\bibitem{er} P. Erdős.
+\href{https://users.renyi.hu/~p_erdos/1981-16.pdf\#page=8}{On the combinatorial problems which I would most like to see solved}.
+Combinatorica \textbf{1} (1981), 25--42, Section IV.3.
+\bibitem{galvin} F. Galvin. \href{https://doi.org/10.1006/jctb.1995.1011}{The list chromatic index of a bipartite multigraph}. Journal of Combinatorial Theory, Series B \textbf{63} (1995), 153--158.
+\bibitem{hanani} H. Hanani. \href{https://doi.org/10.4153/CJM-1960-013-3}{On quadruple systems}. Canadian Journal of Mathematics \textbf{12} (1960), 145--157.
+\bibitem{pot} J. Lopez. \href{https://github.com/Javilop/erdos-719-johnson-potential/blob/0a849427d29d18425df1b0ac68ebd485563cf8d2/paper.pdf}{A neighbourhood potential for tetrahedron packings}, 19 December 2026.
+\bibitem{nine} J. Lopez. \href{https://github.com/Javilop/erdos-719-link-covers/blob/6929656f4423321bcf5b69bb7e81b2a28060f6a1/nine.pdf}{Packing nine triples and nineteen four-sets}, 17 December 2026.
+\bibitem{defects} J. Lopez. \href{https://github.com/Javilop/erdos-719-shadow-defects/blob/71f0b0d7997cb7d095626c3cf09d9dec83f31395/paper.pdf}{Packing and covering near a triple shadow}, 19 December 2026.
+\bibitem{tight} J. Lopez. \href{https://github.com/Javilop/erdos-719-tight-families/blob/08dab950350e33a88115d428701059229bbee3c3/paper.pdf}{Tight families of four-sets and the bound through twenty-nine}, 19 December 2026.
+\bibitem{rot} J. Lopez. \href{https://github.com/Javilop/erdos-719-rotational-design/blob/55c47fb2daec7b7f2e7dce58b46f50e9426c5649/paper.pdf}{Residual degrees in tetrahedron packings}, 19 December 2026.
+\bibitem{ten} J. Lopez. \href{https://github.com/Javilop/erdos-719-twenty-one/blob/dcefb839b33b163effcc9dcff3b4b9c95b03f050/paper.pdf}{Ten triples after deletion and twenty-one four-sets}, 18 December 2026.
+\bibitem{squares} J. Lopez. \href{https://github.com/Javilop/erdos-719-local-squares/blob/ae903cc0c1006bc786fc98ef393266d6b2e6dfc5/paper.pdf}{Local squares and tetrahedron packings}, 19 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
